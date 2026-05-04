@@ -152,13 +152,8 @@ class ECDSAAlgorithm extends AsymmetricAlgorithm<ECPublicKey, ECPrivateKey> {
         }
 
         //moved this check from JOSEToDER method
-        int rPadding = countPadding(joseSignature, 0, curveParams.componentSize);
-        int sPadding = countPadding(joseSignature, curveParams.componentSize, joseSignature.length);
-        int rLength = curveParams.componentSize - rPadding;
-        int sLength = curveParams.componentSize - sPadding;
-
-        int length = 2 + rLength + 2 + sLength;
-        if (length > 255) {
+        if (!hasValidComponentLength(rBytes, curveParams.componentSize)
+                || !hasValidComponentLength(sBytes, curveParams.componentSize)) {
             throw new SignatureException("Invalid JOSE signature format.");
         }
 
@@ -167,13 +162,23 @@ class ECDSAAlgorithm extends AsymmetricAlgorithm<ECPublicKey, ECPrivateKey> {
         BigInteger s = new BigInteger(1, sBytes);
 
         // R and S must be less than N
-        if (order.compareTo(r) < 1) {
+        if (!isWithinCurveOrder(r, order)) {
             throw new SignatureException("Invalid signature format.");
         }
 
-        if (order.compareTo(s) < 1) {
+        if (!isWithinCurveOrder(s, order)) {
             throw new SignatureException("Invalid signature format.");
         }
+    }
+
+    private boolean isWithinCurveOrder(BigInteger value, BigInteger curveOrder) {
+        return curveOrder.compareTo(value) > 0;
+    }
+
+    private boolean hasValidComponentLength(byte[] component, int expectedSize) {
+        int padding = countPadding(component, 0, component.length);
+        int derLength = expectedSize - padding;
+        return (2 + derLength) <= 255;
     }
 
     //Visible for testing
