@@ -305,12 +305,12 @@ public final class JWTVerifier implements com.auth0.jwt.interfaces.JWTVerifier {
             long issuedAtLeeway = getLeewayFor(RegisteredClaims.ISSUED_AT);
 
             expectedChecks.add(constructExpectedCheck(RegisteredClaims.EXPIRES_AT, (claim, decodedJWT) ->
-                    assertValidInstantClaim(RegisteredClaims.EXPIRES_AT, claim, expiresAtLeeway, true)));
+                    assertValidExpiresAtClaim(claim, expiresAtLeeway)));
             expectedChecks.add(constructExpectedCheck(RegisteredClaims.NOT_BEFORE, (claim, decodedJWT) ->
-                    assertValidInstantClaim(RegisteredClaims.NOT_BEFORE, claim, notBeforeLeeway, false)));
+                    assertValidNotBeforeClaim(RegisteredClaims.NOT_BEFORE, claim, notBeforeLeeway)));
             if (!ignoreIssuedAt) {
                 expectedChecks.add(constructExpectedCheck(RegisteredClaims.ISSUED_AT, (claim, decodedJWT) ->
-                        assertValidInstantClaim(RegisteredClaims.ISSUED_AT, claim, issuedAtLeeway, false)));
+                        assertValidNotBeforeClaim(RegisteredClaims.ISSUED_AT, claim, issuedAtLeeway)));
             }
         }
 
@@ -336,21 +336,21 @@ public final class JWTVerifier implements com.auth0.jwt.interfaces.JWTVerifier {
             return claimArr.containsAll(valueArr);
         }
 
-        private boolean assertValidInstantClaim(String claimName, Claim claim, long leeway, boolean shouldBeFuture) {
+        private boolean assertValidExpiresAtClaim(Claim claim, long leeway) {
             Instant claimVal = claim.asInstant();
             Instant now = clock.instant().truncatedTo(ChronoUnit.SECONDS);
-            boolean isValid;
-            if (shouldBeFuture) {
-                isValid = assertInstantIsFuture(claimVal, leeway, now);
-                if (!isValid) {
-                    throw new TokenExpiredException(String.format("The Token has expired on %s.", claimVal), claimVal);
-                }
-            } else {
-                isValid = assertInstantIsLessThanOrEqualToNow(claimVal, leeway, now);
-                if (!isValid) {
-                    throw new IncorrectClaimException(
-                            String.format("The Token can't be used before %s.", claimVal), claimName, claim);
-                }
+            if (!assertInstantIsFuture(claimVal, leeway, now)) {
+                throw new TokenExpiredException(String.format("The Token has expired on %s.", claimVal), claimVal);
+            }
+            return true;
+        }
+
+        private boolean assertValidNotBeforeClaim(String claimName, Claim claim, long leeway) {
+            Instant claimVal = claim.asInstant();
+            Instant now = clock.instant().truncatedTo(ChronoUnit.SECONDS);
+            if (!assertInstantIsLessThanOrEqualToNow(claimVal, leeway, now)) {
+                throw new IncorrectClaimException(
+                        String.format("The Token can't be used before %s.", claimVal), claimName, claim);
             }
             return true;
         }
