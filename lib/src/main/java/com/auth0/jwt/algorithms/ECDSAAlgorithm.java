@@ -207,14 +207,19 @@ class ECDSAAlgorithm extends Algorithm {
 
     //Visible for testing
     byte[] JOSEToDER(byte[] joseSignature) throws SignatureException {
-        // Retrieve R and S number's length and padding.
-        int rPadding = countPadding(joseSignature, 0, ecNumberSize);
-        int sPadding = countPadding(joseSignature, ecNumberSize, joseSignature.length);
-        int rLength = ecNumberSize - rPadding;
-        int sLength = ecNumberSize - sPadding;
+        byte[] rPart = new byte[ecNumberSize];
+        System.arraycopy(joseSignature, 0, rPart, 0, ecNumberSize);
+        byte[] sPart = new byte[ecNumberSize];
+        System.arraycopy(joseSignature, ecNumberSize, sPart, 0, ecNumberSize);
 
+        byte[] rComponent = extractDerComponent(rPart);
+        byte[] sComponent = extractDerComponent(sPart);
+
+        int rLength = rComponent.length;
+        int sLength = sComponent.length;
         int length = 2 + rLength + 2 + sLength;
 
+        // DER Structure: http://crypto.stackexchange.com/a/1797
         final byte[] derSignature;
         int offset;
         if (length > 0x7f) {
@@ -226,42 +231,33 @@ class ECDSAAlgorithm extends Algorithm {
             offset = 1;
         }
 
-        // DER Structure: http://crypto.stackexchange.com/a/1797
-        // Header with signature length info
         derSignature[0] = (byte) 0x30;
         derSignature[offset++] = (byte) (length & 0xff);
 
-        // Header with "min R" number length
         derSignature[offset++] = (byte) 0x02;
         derSignature[offset++] = (byte) rLength;
+        System.arraycopy(rComponent, 0, derSignature, offset, rLength);
+        offset += rLength;
 
-        // R number
-        if (rPadding < 0) {
-            //Sign
-            derSignature[offset++] = (byte) 0x00;
-            System.arraycopy(joseSignature, 0, derSignature, offset, ecNumberSize);
-            offset += ecNumberSize;
-        } else {
-            int copyLength = Math.min(ecNumberSize, rLength);
-            System.arraycopy(joseSignature, rPadding, derSignature, offset, copyLength);
-            offset += copyLength;
-        }
-
-        // Header with "min S" number length
         derSignature[offset++] = (byte) 0x02;
         derSignature[offset++] = (byte) sLength;
-
-        // S number
-        if (sPadding < 0) {
-            //Sign
-            derSignature[offset++] = (byte) 0x00;
-            System.arraycopy(joseSignature, ecNumberSize, derSignature, offset, ecNumberSize);
-        } else {
-            System.arraycopy(joseSignature, ecNumberSize + sPadding, derSignature, offset,
-                    Math.min(ecNumberSize, sLength));
-        }
+        System.arraycopy(sComponent, 0, derSignature, offset, sLength);
 
         return derSignature;
+    }
+
+    private byte[] extractDerComponent(byte[] josePart) {
+        int padding = countPadding(josePart, 0, josePart.length);
+        if (padding < 0) {
+            byte[] component = new byte[josePart.length + 1];
+            component[0] = (byte) 0x00;
+            System.arraycopy(josePart, 0, component, 1, josePart.length);
+            return component;
+        }
+        int length = josePart.length - padding;
+        byte[] component = new byte[length];
+        System.arraycopy(josePart, padding, component, 0, length);
+        return component;
     }
 
     private boolean isAllZeros(byte[] bytes) {
