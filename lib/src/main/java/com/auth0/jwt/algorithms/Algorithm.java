@@ -343,7 +343,7 @@ public abstract class Algorithm {
      *
      * @return the algorithm description.
      */
-    String getDescription() {
+    String getJcaAlgorithmName() {
         return description;
     }
 

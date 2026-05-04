@@ -52,7 +52,7 @@ class HMACAlgorithm extends Algorithm {
         try {
             byte[] signatureBytes = Base64.getUrlDecoder().decode(jwt.getSignature());
             boolean valid = crypto.verifySignatureFor(
-                    getDescription(), secret, jwt.getHeader(), jwt.getPayload(), signatureBytes);
+                    getJcaAlgorithmName(), secret, jwt.getHeader(), jwt.getPayload(), signatureBytes);
             if (!valid) {
                 throw new SignatureVerificationException(this);
             }
@@ -64,7 +64,7 @@ class HMACAlgorithm extends Algorithm {
     @Override
     public byte[] sign(byte[] headerBytes, byte[] payloadBytes) throws SignatureGenerationException {
         try {
-            return crypto.createSignatureFor(getDescription(), secret, headerBytes, payloadBytes);
+            return crypto.createSignatureFor(getJcaAlgorithmName(), secret, headerBytes, payloadBytes);
         } catch (NoSuchAlgorithmException | InvalidKeyException e) {
             throw new SignatureGenerationException(this, e);
         }
@@ -73,7 +73,7 @@ class HMACAlgorithm extends Algorithm {
     @Override
     public byte[] sign(byte[] contentBytes) throws SignatureGenerationException {
         try {
-            return crypto.createSignatureFor(getDescription(), secret, contentBytes);
+            return crypto.createSignatureFor(getJcaAlgorithmName(), secret, contentBytes);
         } catch (NoSuchAlgorithmException | InvalidKeyException e) {
             throw new SignatureGenerationException(this, e);
         }

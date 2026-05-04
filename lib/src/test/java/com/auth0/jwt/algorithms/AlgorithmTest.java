@@ -216,7 +216,7 @@ public class AlgorithmTest {
 
         assertThat(algorithm, is(notNullValue()));
         assertThat(algorithm, is(instanceOf(HMACAlgorithm.class)));
-        assertThat(algorithm.getDescription(), is("HmacSHA256"));
+        assertThat(algorithm.getJcaAlgorithmName(), is("HmacSHA256"));
         assertThat(algorithm.getName(), is("HS256"));
     }
 
@@ -226,7 +226,7 @@ public class AlgorithmTest {
 
         assertThat(algorithm, is(notNullValue()));
         assertThat(algorithm, is(instanceOf(HMACAlgorithm.class)));
-        assertThat(algorithm.getDescription(), is("HmacSHA384"));
+        assertThat(algorithm.getJcaAlgorithmName(), is("HmacSHA384"));
         assertThat(algorithm.getName(), is("HS384"));
     }
 
@@ -236,7 +236,7 @@ public class AlgorithmTest {
 
         assertThat(algorithm, is(notNullValue()));
         assertThat(algorithm, is(instanceOf(HMACAlgorithm.class)));
-        assertThat(algorithm.getDescription(), is("HmacSHA512"));
+        assertThat(algorithm.getJcaAlgorithmName(), is("HmacSHA512"));
         assertThat(algorithm.getName(), is("HS512"));
     }
 
@@ -246,7 +246,7 @@ public class AlgorithmTest {
 
         assertThat(algorithm, is(notNullValue()));
         assertThat(algorithm, is(instanceOf(HMACAlgorithm.class)));
-        assertThat(algorithm.getDescription(), is("HmacSHA256"));
+        assertThat(algorithm.getJcaAlgorithmName(), is("HmacSHA256"));
         assertThat(algorithm.getName(), is("HS256"));
     }
 
@@ -256,7 +256,7 @@ public class AlgorithmTest {
 
         assertThat(algorithm, is(notNullValue()));
         assertThat(algorithm, is(instanceOf(HMACAlgorithm.class)));
-        assertThat(algorithm.getDescription(), is("HmacSHA384"));
+        assertThat(algorithm.getJcaAlgorithmName(), is("HmacSHA384"));
         assertThat(algorithm.getName(), is("HS384"));
     }
 
@@ -266,7 +266,7 @@ public class AlgorithmTest {
 
         assertThat(algorithm, is(notNullValue()));
         assertThat(algorithm, is(instanceOf(HMACAlgorithm.class)));
-        assertThat(algorithm.getDescription(), is("HmacSHA512"));
+        assertThat(algorithm.getJcaAlgorithmName(), is("HmacSHA512"));
         assertThat(algorithm.getName(), is("HS512"));
     }
 
@@ -277,7 +277,7 @@ public class AlgorithmTest {
 
         assertThat(algorithm, is(notNullValue()));
         assertThat(algorithm, is(instanceOf(RSAAlgorithm.class)));
-        assertThat(algorithm.getDescription(), is("SHA256withRSA"));
+        assertThat(algorithm.getJcaAlgorithmName(), is("SHA256withRSA"));
         assertThat(algorithm.getName(), is("RS256"));
     }
 
@@ -288,7 +288,7 @@ public class AlgorithmTest {
 
         assertThat(algorithm, is(notNullValue()));
         assertThat(algorithm, is(instanceOf(RSAAlgorithm.class)));
-        assertThat(algorithm.getDescription(), is("SHA256withRSA"));
+        assertThat(algorithm.getJcaAlgorithmName(), is("SHA256withRSA"));
         assertThat(algorithm.getName(), is("RS256"));
     }
 
@@ -300,7 +300,7 @@ public class AlgorithmTest {
 
         assertThat(algorithm, is(notNullValue()));
         assertThat(algorithm, is(instanceOf(RSAAlgorithm.class)));
-        assertThat(algorithm.getDescription(), is("SHA256withRSA"));
+        assertThat(algorithm.getJcaAlgorithmName(), is("SHA256withRSA"));
         assertThat(algorithm.getName(), is("RS256"));
     }
 
@@ -311,7 +311,7 @@ public class AlgorithmTest {
 
         assertThat(algorithm, is(notNullValue()));
         assertThat(algorithm, is(instanceOf(RSAAlgorithm.class)));
-        assertThat(algorithm.getDescription(), is("SHA256withRSA"));
+        assertThat(algorithm.getJcaAlgorithmName(), is("SHA256withRSA"));
         assertThat(algorithm.getName(), is("RS256"));
     }
 
@@ -322,7 +322,7 @@ public class AlgorithmTest {
 
         assertThat(algorithm, is(notNullValue()));
         assertThat(algorithm, is(instanceOf(RSAAlgorithm.class)));
-        assertThat(algorithm.getDescription(), is("SHA384withRSA"));
+        assertThat(algorithm.getJcaAlgorithmName(), is("SHA384withRSA"));
         assertThat(algorithm.getName(), is("RS384"));
     }
 
@@ -333,7 +333,7 @@ public class AlgorithmTest {
 
         assertThat(algorithm, is(notNullValue()));
         assertThat(algorithm, is(instanceOf(RSAAlgorithm.class)));
-        assertThat(algorithm.getDescription(), is("SHA384withRSA"));
+        assertThat(algorithm.getJcaAlgorithmName(), is("SHA384withRSA"));
         assertThat(algorithm.getName(), is("RS384"));
     }
 
@@ -345,7 +345,7 @@ public class AlgorithmTest {
 
         assertThat(algorithm, is(notNullValue()));
         assertThat(algorithm, is(instanceOf(RSAAlgorithm.class)));
-        assertThat(algorithm.getDescription(), is("SHA384withRSA"));
+        assertThat(algorithm.getJcaAlgorithmName(), is("SHA384withRSA"));
         assertThat(algorithm.getName(), is("RS384"));
     }
 
@@ -356,7 +356,7 @@ public class AlgorithmTest {
 
         assertThat(algorithm, is(notNullValue()));
         assertThat(algorithm, is(instanceOf(RSAAlgorithm.class)));
-        assertThat(algorithm.getDescription(), is("SHA384withRSA"));
+        assertThat(algorithm.getJcaAlgorithmName(), is("SHA384withRSA"));
         assertThat(algorithm.getName(), is("RS384"));
     }
 
@@ -367,7 +367,7 @@ public class AlgorithmTest {
 
         assertThat(algorithm, is(notNullValue()));
         assertThat(algorithm, is(instanceOf(RSAAlgorithm.class)));
-        assertThat(algorithm.getDescription(), is("SHA512withRSA"));
+        assertThat(algorithm.getJcaAlgorithmName(), is("SHA512withRSA"));
         assertThat(algorithm.getName(), is("RS512"));
     }
 
@@ -378,7 +378,7 @@ public class AlgorithmTest {
 
         assertThat(algorithm, is(notNullValue()));
         assertThat(algorithm, is(instanceOf(RSAAlgorithm.class)));
-        assertThat(algorithm.getDescription(), is("SHA512withRSA"));
+        assertThat(algorithm.getJcaAlgorithmName(), is("SHA512withRSA"));
         assertThat(algorithm.getName(), is("RS512"));
     }
 
@@ -390,7 +390,7 @@ public class AlgorithmTest {
 
         assertThat(algorithm, is(notNullValue()));
         assertThat(algorithm, is(instanceOf(RSAAlgorithm.class)));
-        assertThat(algorithm.getDescription(), is("SHA512withRSA"));
+        assertThat(algorithm.getJcaAlgorithmName(), is("SHA512withRSA"));
         assertThat(algorithm.getName(), is("RS512"));
     }
 
@@ -401,7 +401,7 @@ public class AlgorithmTest {
 
         assertThat(algorithm, is(notNullValue()));
         assertThat(algorithm, is(instanceOf(RSAAlgorithm.class)));
-        assertThat(algorithm.getDescription(), is("SHA512withRSA"));
+        assertThat(algorithm.getJcaAlgorithmName(), is("SHA512withRSA"));
         assertThat(algorithm.getName(), is("RS512"));
     }
 
@@ -412,7 +412,7 @@ public class AlgorithmTest {
 
         assertThat(algorithm, is(notNullValue()));
         assertThat(algorithm, is(instanceOf(ECDSAAlgorithm.class)));
-        assertThat(algorithm.getDescription(), is("SHA256withECDSA"));
+        assertThat(algorithm.getJcaAlgorithmName(), is("SHA256withECDSA"));
         assertThat(algorithm.getName(), is("ES256"));
     }
 
@@ -423,7 +423,7 @@ public class AlgorithmTest {
 
         assertThat(algorithm, is(notNullValue()));
         assertThat(algorithm, is(instanceOf(ECDSAAlgorithm.class)));
-        assertThat(algorithm.getDescription(), is("SHA256withECDSA"));
+        assertThat(algorithm.getJcaAlgorithmName(), is("SHA256withECDSA"));
         assertThat(algorithm.getName(), is("ES256"));
     }
 
@@ -435,7 +435,7 @@ public class AlgorithmTest {
 
         assertThat(algorithm, is(notNullValue()));
         assertThat(algorithm, is(instanceOf(ECDSAAlgorithm.class)));
-        assertThat(algorithm.getDescription(), is("SHA256withECDSA"));
+        assertThat(algorithm.getJcaAlgorithmName(), is("SHA256withECDSA"));
         assertThat(algorithm.getName(), is("ES256"));
     }
 
@@ -446,7 +446,7 @@ public class AlgorithmTest {
 
         assertThat(algorithm, is(notNullValue()));
         assertThat(algorithm, is(instanceOf(ECDSAAlgorithm.class)));
-        assertThat(algorithm.getDescription(), is("SHA256withECDSA"));
+        assertThat(algorithm.getJcaAlgorithmName(), is("SHA256withECDSA"));
         assertThat(algorithm.getName(), is("ES256"));
     }
 
@@ -457,7 +457,7 @@ public class AlgorithmTest {
 
         assertThat(algorithm, is(notNullValue()));
         assertThat(algorithm, is(instanceOf(ECDSAAlgorithm.class)));
-        assertThat(algorithm.getDescription(), is("SHA384withECDSA"));
+        assertThat(algorithm.getJcaAlgorithmName(), is("SHA384withECDSA"));
         assertThat(algorithm.getName(), is("ES384"));
     }
 
@@ -468,7 +468,7 @@ public class AlgorithmTest {
 
         assertThat(algorithm, is(notNullValue()));
         assertThat(algorithm, is(instanceOf(ECDSAAlgorithm.class)));
-        assertThat(algorithm.getDescription(), is("SHA384withECDSA"));
+        assertThat(algorithm.getJcaAlgorithmName(), is("SHA384withECDSA"));
         assertThat(algorithm.getName(), is("ES384"));
     }
 
@@ -480,7 +480,7 @@ public class AlgorithmTest {
 
         assertThat(algorithm, is(notNullValue()));
         assertThat(algorithm, is(instanceOf(ECDSAAlgorithm.class)));
-        assertThat(algorithm.getDescription(), is("SHA384withECDSA"));
+        assertThat(algorithm.getJcaAlgorithmName(), is("SHA384withECDSA"));
         assertThat(algorithm.getName(), is("ES384"));
     }
 
@@ -491,7 +491,7 @@ public class AlgorithmTest {
 
         assertThat(algorithm, is(notNullValue()));
         assertThat(algorithm, is(instanceOf(ECDSAAlgorithm.class)));
-        assertThat(algorithm.getDescription(), is("SHA384withECDSA"));
+        assertThat(algorithm.getJcaAlgorithmName(), is("SHA384withECDSA"));
         assertThat(algorithm.getName(), is("ES384"));
     }
 
@@ -502,7 +502,7 @@ public class AlgorithmTest {
 
         assertThat(algorithm, is(notNullValue()));
         assertThat(algorithm, is(instanceOf(ECDSAAlgorithm.class)));
-        assertThat(algorithm.getDescription(), is("SHA512withECDSA"));
+        assertThat(algorithm.getJcaAlgorithmName(), is("SHA512withECDSA"));
         assertThat(algorithm.getName(), is("ES512"));
     }
 
@@ -513,7 +513,7 @@ public class AlgorithmTest {
 
         assertThat(algorithm, is(notNullValue()));
         assertThat(algorithm, is(instanceOf(ECDSAAlgorithm.class)));
-        assertThat(algorithm.getDescription(), is("SHA512withECDSA"));
+        assertThat(algorithm.getJcaAlgorithmName(), is("SHA512withECDSA"));
         assertThat(algorithm.getName(), is("ES512"));
     }
 
@@ -525,7 +525,7 @@ public class AlgorithmTest {
 
         assertThat(algorithm, is(notNullValue()));
         assertThat(algorithm, is(instanceOf(ECDSAAlgorithm.class)));
-        assertThat(algorithm.getDescription(), is("SHA512withECDSA"));
+        assertThat(algorithm.getJcaAlgorithmName(), is("SHA512withECDSA"));
         assertThat(algorithm.getName(), is("ES512"));
     }
 
@@ -536,7 +536,7 @@ public class AlgorithmTest {
 
         assertThat(algorithm, is(notNullValue()));
         assertThat(algorithm, is(instanceOf(ECDSAAlgorithm.class)));
-        assertThat(algorithm.getDescription(), is("SHA512withECDSA"));
+        assertThat(algorithm.getJcaAlgorithmName(), is("SHA512withECDSA"));
         assertThat(algorithm.getName(), is("ES512"));
     }
 
@@ -546,7 +546,7 @@ public class AlgorithmTest {
 
         assertThat(algorithm, is(notNullValue()));
         assertThat(algorithm, is(instanceOf(NoneAlgorithm.class)));
-        assertThat(algorithm.getDescription(), is("none"));
+        assertThat(algorithm.getJcaAlgorithmName(), is("none"));
         assertThat(algorithm.getName(), is("none"));
     }
 
