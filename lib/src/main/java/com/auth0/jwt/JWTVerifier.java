@@ -75,7 +75,7 @@ public final class JWTVerifier implements com.auth0.jwt.interfaces.JWTVerifier {
         public Verification withIssuer(String... issuer) {
             List<String> value = isNullOrEmpty(issuer) ? null : Arrays.asList(issuer);
             addCheck(RegisteredClaims.ISSUER, ((claim, decodedJWT) -> {
-                if (verifyNull(claim, value)) {
+                if (bothAreNull(claim, value)) {
                     return true;
                 }
                 if (value == null || !value.contains(claim.asString())) {
@@ -90,7 +90,7 @@ public final class JWTVerifier implements com.auth0.jwt.interfaces.JWTVerifier {
         @Override
         public Verification withSubject(String subject) {
             addCheck(RegisteredClaims.SUBJECT, (claim, decodedJWT) ->
-                    verifyNull(claim, subject) || subject.equals(claim.asString()));
+                    bothAreNull(claim, subject) || subject.equals(claim.asString()));
             return this;
         }
 
@@ -98,7 +98,7 @@ public final class JWTVerifier implements com.auth0.jwt.interfaces.JWTVerifier {
         public Verification withAudience(String... audience) {
             List<String> value = isNullOrEmpty(audience) ? null : Arrays.asList(audience);
             addCheck(RegisteredClaims.AUDIENCE, ((claim, decodedJWT) -> {
-                if (verifyNull(claim, value)) {
+                if (bothAreNull(claim, value)) {
                     return true;
                 }
                 if (!assertValidAudienceClaim(decodedJWT.getAudience(), value, true)) {
@@ -114,7 +114,7 @@ public final class JWTVerifier implements com.auth0.jwt.interfaces.JWTVerifier {
         public Verification withAnyOfAudience(String... audience) {
             List<String> value = isNullOrEmpty(audience) ? null : Arrays.asList(audience);
             addCheck(RegisteredClaims.AUDIENCE, ((claim, decodedJWT) -> {
-                if (verifyNull(claim, value)) {
+                if (bothAreNull(claim, value)) {
                     return true;
                 }
                 if (!assertValidAudienceClaim(decodedJWT.getAudience(), value, false)) {
@@ -163,7 +163,7 @@ public final class JWTVerifier implements com.auth0.jwt.interfaces.JWTVerifier {
         @Override
         public Verification withJWTId(String jwtId) {
             addCheck(RegisteredClaims.JWT_ID, ((claim, decodedJWT) ->
-                    verifyNull(claim, jwtId) || jwtId.equals(claim.asString())));
+                    bothAreNull(claim, jwtId) || jwtId.equals(claim.asString())));
             return this;
         }
 
@@ -185,7 +185,7 @@ public final class JWTVerifier implements com.auth0.jwt.interfaces.JWTVerifier {
         @Override
         public Verification withClaim(String name, Boolean value) throws IllegalArgumentException {
             assertNonNull(name);
-            addCheck(name, ((claim, decodedJWT) -> verifyNull(claim, value)
+            addCheck(name, ((claim, decodedJWT) -> bothAreNull(claim, value)
                     || value.equals(claim.asBoolean())));
             return this;
         }
@@ -193,7 +193,7 @@ public final class JWTVerifier implements com.auth0.jwt.interfaces.JWTVerifier {
         @Override
         public Verification withClaim(String name, Integer value) throws IllegalArgumentException {
             assertNonNull(name);
-            addCheck(name, ((claim, decodedJWT) -> verifyNull(claim, value)
+            addCheck(name, ((claim, decodedJWT) -> bothAreNull(claim, value)
                     || value.equals(claim.asInt())));
             return this;
         }
@@ -201,7 +201,7 @@ public final class JWTVerifier implements com.auth0.jwt.interfaces.JWTVerifier {
         @Override
         public Verification withClaim(String name, Long value) throws IllegalArgumentException {
             assertNonNull(name);
-            addCheck(name, ((claim, decodedJWT) -> verifyNull(claim, value)
+            addCheck(name, ((claim, decodedJWT) -> bothAreNull(claim, value)
                     || value.equals(claim.asLong())));
             return this;
         }
@@ -209,7 +209,7 @@ public final class JWTVerifier implements com.auth0.jwt.interfaces.JWTVerifier {
         @Override
         public Verification withClaim(String name, Double value) throws IllegalArgumentException {
             assertNonNull(name);
-            addCheck(name, ((claim, decodedJWT) -> verifyNull(claim, value)
+            addCheck(name, ((claim, decodedJWT) -> bothAreNull(claim, value)
                     || value.equals(claim.asDouble())));
             return this;
         }
@@ -217,7 +217,7 @@ public final class JWTVerifier implements com.auth0.jwt.interfaces.JWTVerifier {
         @Override
         public Verification withClaim(String name, String value) throws IllegalArgumentException {
             assertNonNull(name);
-            addCheck(name, ((claim, decodedJWT) -> verifyNull(claim, value)
+            addCheck(name, ((claim, decodedJWT) -> bothAreNull(claim, value)
                     || value.equals(claim.asString())));
             return this;
         }
@@ -233,7 +233,7 @@ public final class JWTVerifier implements com.auth0.jwt.interfaces.JWTVerifier {
             // Since date-time claims are serialized as epoch seconds,
             // we need to compare them with only seconds-granularity
             addCheck(name,
-                    ((claim, decodedJWT) -> verifyNull(claim, value)
+                    ((claim, decodedJWT) -> bothAreNull(claim, value)
                             || value.truncatedTo(ChronoUnit.SECONDS).equals(claim.asInstant())));
             return this;
         }
@@ -242,7 +242,7 @@ public final class JWTVerifier implements com.auth0.jwt.interfaces.JWTVerifier {
         public Verification withClaim(String name, BiPredicate<Claim, DecodedJWT> predicate)
                 throws IllegalArgumentException {
             assertNonNull(name);
-            addCheck(name, ((claim, decodedJWT) -> verifyNull(claim, predicate)
+            addCheck(name, ((claim, decodedJWT) -> bothAreNull(claim, predicate)
                     || predicate.test(claim, decodedJWT)));
             return this;
         }
@@ -250,7 +250,7 @@ public final class JWTVerifier implements com.auth0.jwt.interfaces.JWTVerifier {
         @Override
         public Verification withArrayClaim(String name, String... items) throws IllegalArgumentException {
             assertNonNull(name);
-            addCheck(name, ((claim, decodedJWT) -> verifyNull(claim, items)
+            addCheck(name, ((claim, decodedJWT) -> bothAreNull(claim, items)
                     || assertValidCollectionClaim(claim, items)));
             return this;
         }
@@ -258,7 +258,7 @@ public final class JWTVerifier implements com.auth0.jwt.interfaces.JWTVerifier {
         @Override
         public Verification withArrayClaim(String name, Integer... items) throws IllegalArgumentException {
             assertNonNull(name);
-            addCheck(name, ((claim, decodedJWT) -> verifyNull(claim, items)
+            addCheck(name, ((claim, decodedJWT) -> bothAreNull(claim, items)
                     || assertValidCollectionClaim(claim, items)));
             return this;
         }
@@ -266,7 +266,7 @@ public final class JWTVerifier implements com.auth0.jwt.interfaces.JWTVerifier {
         @Override
         public Verification withArrayClaim(String name, Long... items) throws IllegalArgumentException {
             assertNonNull(name);
-            addCheck(name, ((claim, decodedJWT) -> verifyNull(claim, items)
+            addCheck(name, ((claim, decodedJWT) -> bothAreNull(claim, items)
                     || assertValidCollectionClaim(claim, items)));
             return this;
         }
@@ -414,7 +414,7 @@ public final class JWTVerifier implements com.auth0.jwt.interfaces.JWTVerifier {
             };
         }
 
-        private boolean verifyNull(Claim claim, Object value) {
+        private boolean bothAreNull(Claim claim, Object value) {
             return value == null && claim.isNull();
         }
 
