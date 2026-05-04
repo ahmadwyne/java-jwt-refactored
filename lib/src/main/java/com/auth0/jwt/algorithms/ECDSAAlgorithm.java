@@ -183,11 +183,26 @@ class ECDSAAlgorithm extends AsymmetricAlgorithm<ECPublicKey, ECPrivateKey> {
         byte[] sPart = new byte[curveParams.componentSize];
         System.arraycopy(joseSignature, curveParams.componentSize, sPart, 0, curveParams.componentSize);
 
-        byte[] rComponent = extractDerComponent(rPart);
-        byte[] sComponent = extractDerComponent(sPart);
+        return assembleDerSequence(extractDerComponent(rPart), extractDerComponent(sPart));
+    }
 
-        int rLength = rComponent.length;
-        int sLength = sComponent.length;
+    private byte[] extractDerComponent(byte[] joseComponent) {
+        int padding = countPadding(joseComponent, 0, joseComponent.length);
+        if (padding < 0) {
+            byte[] component = new byte[joseComponent.length + 1];
+            component[0] = (byte) 0x00;
+            System.arraycopy(joseComponent, 0, component, 1, joseComponent.length);
+            return component;
+        }
+        int length = joseComponent.length - padding;
+        byte[] component = new byte[length];
+        System.arraycopy(joseComponent, padding, component, 0, length);
+        return component;
+    }
+
+    private byte[] assembleDerSequence(byte[] rDer, byte[] sDer) {
+        int rLength = rDer.length;
+        int sLength = sDer.length;
         int length = 2 + rLength + 2 + sLength;
 
         // DER Structure: http://crypto.stackexchange.com/a/1797
@@ -207,28 +222,14 @@ class ECDSAAlgorithm extends AsymmetricAlgorithm<ECPublicKey, ECPrivateKey> {
 
         derSignature[offset++] = (byte) 0x02;
         derSignature[offset++] = (byte) rLength;
-        System.arraycopy(rComponent, 0, derSignature, offset, rLength);
+        System.arraycopy(rDer, 0, derSignature, offset, rLength);
         offset += rLength;
 
         derSignature[offset++] = (byte) 0x02;
         derSignature[offset++] = (byte) sLength;
-        System.arraycopy(sComponent, 0, derSignature, offset, sLength);
+        System.arraycopy(sDer, 0, derSignature, offset, sLength);
 
         return derSignature;
-    }
-
-    private byte[] extractDerComponent(byte[] josePart) {
-        int padding = countPadding(josePart, 0, josePart.length);
-        if (padding < 0) {
-            byte[] component = new byte[josePart.length + 1];
-            component[0] = (byte) 0x00;
-            System.arraycopy(josePart, 0, component, 1, josePart.length);
-            return component;
-        }
-        int length = josePart.length - padding;
-        byte[] component = new byte[length];
-        System.arraycopy(josePart, padding, component, 0, length);
-        return component;
     }
 
     private boolean isAllZeros(byte[] bytes) {
