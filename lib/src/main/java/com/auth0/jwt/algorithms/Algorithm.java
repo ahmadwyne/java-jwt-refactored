@@ -372,16 +372,7 @@ public abstract class Algorithm {
      * @return the signature in a base64 encoded array of bytes
      * @throws SignatureGenerationException if the Key is invalid.
      */
-    public byte[] sign(byte[] headerBytes, byte[] payloadBytes) throws SignatureGenerationException {
-        // default implementation; keep around until sign(byte[]) method is removed
-        byte[] contentBytes = new byte[headerBytes.length + 1 + payloadBytes.length];
-
-        System.arraycopy(headerBytes, 0, contentBytes, 0, headerBytes.length);
-        contentBytes[headerBytes.length] = (byte) '.';
-        System.arraycopy(payloadBytes, 0, contentBytes, headerBytes.length + 1, payloadBytes.length);
-
-        return sign(contentBytes);
-    }
+    public abstract byte[] sign(byte[] headerBytes, byte[] payloadBytes) throws SignatureGenerationException;
 
     /**
      * Sign the given content using this Algorithm instance.
