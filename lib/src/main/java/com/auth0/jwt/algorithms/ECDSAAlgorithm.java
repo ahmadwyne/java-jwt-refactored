@@ -19,18 +19,18 @@ import java.util.Base64;
  */
 class ECDSAAlgorithm extends AsymmetricAlgorithm<ECPublicKey, ECPrivateKey> {
 
-    private final int ecNumberSize;
+    private final CurveParams curveParams;
 
     //Visible for testing
-    ECDSAAlgorithm(CryptoHelper crypto, String id, String algorithm, int ecNumberSize, ECDSAKeyProvider keyProvider)
+    ECDSAAlgorithm(CryptoHelper crypto, String id, String algorithm, CurveParams curveParams, ECDSAKeyProvider keyProvider)
             throws IllegalArgumentException {
         super(crypto, id, algorithm, keyProvider);
-        this.ecNumberSize = ecNumberSize;
+        this.curveParams = curveParams;
     }
 
-    ECDSAAlgorithm(String id, String algorithm, int ecNumberSize, ECDSAKeyProvider keyProvider)
+    ECDSAAlgorithm(String id, String algorithm, CurveParams curveParams, ECDSAKeyProvider keyProvider)
             throws IllegalArgumentException {
-        this(new CryptoHelper(), id, algorithm, ecNumberSize, keyProvider);
+        this(new CryptoHelper(), id, algorithm, curveParams, keyProvider);
     }
 
     @Override
@@ -69,12 +69,12 @@ class ECDSAAlgorithm extends AsymmetricAlgorithm<ECPublicKey, ECPrivateKey> {
     //Visible for testing
     byte[] DERToJOSE(byte[] derSignature) throws SignatureException {
         // DER Structure: http://crypto.stackexchange.com/a/1797
-        boolean derEncoded = derSignature[0] == 0x30 && derSignature.length != ecNumberSize * 2;
+        boolean derEncoded = derSignature[0] == 0x30 && derSignature.length != curveParams.componentSize * 2;
         if (!derEncoded) {
             throw new SignatureException("Invalid DER signature format.");
         }
 
-        final byte[] joseSignature = new byte[ecNumberSize * 2];
+        final byte[] joseSignature = new byte[curveParams.componentSize * 2];
 
         //Skip 0x30
         int offset = 1;
@@ -94,10 +94,10 @@ class ECDSAAlgorithm extends AsymmetricAlgorithm<ECPublicKey, ECPrivateKey> {
 
         //Obtain R number length (Includes padding) and skip it
         int rlength = derSignature[offset++];
-        if (rlength > ecNumberSize + 1) {
+        if (rlength > curveParams.componentSize + 1) {
             throw new SignatureException("Invalid DER signature format.");
         }
-        int rpadding = ecNumberSize - rlength;
+        int rpadding = curveParams.componentSize - rlength;
         //Retrieve R number
         System.arraycopy(derSignature, offset + Math.max(-rpadding, 0),
                 joseSignature, Math.max(rpadding, 0), rlength + Math.min(rpadding, 0));
@@ -107,13 +107,13 @@ class ECDSAAlgorithm extends AsymmetricAlgorithm<ECPublicKey, ECPrivateKey> {
 
         //Obtain S number length. (Includes padding)
         int slength = derSignature[offset++];
-        if (slength > ecNumberSize + 1) {
+        if (slength > curveParams.componentSize + 1) {
             throw new SignatureException("Invalid DER signature format.");
         }
-        int spadding = ecNumberSize - slength;
+        int spadding = curveParams.componentSize - slength;
         //Retrieve R number
         System.arraycopy(derSignature, offset + Math.max(-spadding, 0), joseSignature,
-                ecNumberSize + Math.max(spadding, 0), slength + Math.min(spadding, 0));
+                curveParams.componentSize + Math.max(spadding, 0), slength + Math.min(spadding, 0));
 
         return joseSignature;
     }
@@ -129,7 +129,7 @@ class ECDSAAlgorithm extends AsymmetricAlgorithm<ECPublicKey, ECPrivateKey> {
     // Visible for testing
     void validateSignatureStructure(byte[] joseSignature, ECPublicKey publicKey) throws SignatureException {
         // check signature length, moved this check from JOSEToDER method
-        if (joseSignature.length != ecNumberSize * 2) {
+        if (joseSignature.length != curveParams.componentSize * 2) {
             throw new SignatureException("Invalid JOSE signature format.");
         }
 
@@ -138,24 +138,24 @@ class ECDSAAlgorithm extends AsymmetricAlgorithm<ECPublicKey, ECPrivateKey> {
         }
 
         // get R
-        byte[] rBytes = new byte[ecNumberSize];
-        System.arraycopy(joseSignature, 0, rBytes, 0, ecNumberSize);
+        byte[] rBytes = new byte[curveParams.componentSize];
+        System.arraycopy(joseSignature, 0, rBytes, 0, curveParams.componentSize);
         if (isAllZeros(rBytes)) {
             throw new SignatureException("Invalid signature format.");
         }
 
         // get S
-        byte[] sBytes = new byte[ecNumberSize];
-        System.arraycopy(joseSignature, ecNumberSize, sBytes, 0, ecNumberSize);
+        byte[] sBytes = new byte[curveParams.componentSize];
+        System.arraycopy(joseSignature, curveParams.componentSize, sBytes, 0, curveParams.componentSize);
         if (isAllZeros(sBytes)) {
             throw new SignatureException("Invalid signature format.");
         }
 
         //moved this check from JOSEToDER method
-        int rPadding = countPadding(joseSignature, 0, ecNumberSize);
-        int sPadding = countPadding(joseSignature, ecNumberSize, joseSignature.length);
-        int rLength = ecNumberSize - rPadding;
-        int sLength = ecNumberSize - sPadding;
+        int rPadding = countPadding(joseSignature, 0, curveParams.componentSize);
+        int sPadding = countPadding(joseSignature, curveParams.componentSize, joseSignature.length);
+        int rLength = curveParams.componentSize - rPadding;
+        int sLength = curveParams.componentSize - sPadding;
 
         int length = 2 + rLength + 2 + sLength;
         if (length > 255) {
@@ -178,10 +178,10 @@ class ECDSAAlgorithm extends AsymmetricAlgorithm<ECPublicKey, ECPrivateKey> {
 
     //Visible for testing
     byte[] JOSEToDER(byte[] joseSignature) throws SignatureException {
-        byte[] rPart = new byte[ecNumberSize];
-        System.arraycopy(joseSignature, 0, rPart, 0, ecNumberSize);
-        byte[] sPart = new byte[ecNumberSize];
-        System.arraycopy(joseSignature, ecNumberSize, sPart, 0, ecNumberSize);
+        byte[] rPart = new byte[curveParams.componentSize];
+        System.arraycopy(joseSignature, 0, rPart, 0, curveParams.componentSize);
+        byte[] sPart = new byte[curveParams.componentSize];
+        System.arraycopy(joseSignature, curveParams.componentSize, sPart, 0, curveParams.componentSize);
 
         byte[] rComponent = extractDerComponent(rPart);
         byte[] sComponent = extractDerComponent(sPart);

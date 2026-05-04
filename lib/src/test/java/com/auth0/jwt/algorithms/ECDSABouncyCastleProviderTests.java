@@ -467,7 +467,7 @@ public class ECDSABouncyCastleProviderTests {
         ECPublicKey publicKey = (ECPublicKey) readPublicKeyFromFile(PUBLIC_KEY_FILE_256, "EC");
         ECPrivateKey privateKey = mock(ECPrivateKey.class);
         ECDSAKeyProvider provider = ECDSAAlgorithm.providerForKeys(publicKey, privateKey);
-        Algorithm algorithm = new ECDSAAlgorithm("ES256", "SHA256withECDSA", 128, provider);
+        Algorithm algorithm = new ECDSAAlgorithm("ES256", "SHA256withECDSA", CurveParams.P256, provider);
         algorithm.verify(JWT.decode(jwt));
     }
 
@@ -488,7 +488,7 @@ public class ECDSABouncyCastleProviderTests {
         when(publicKey.getParams().getOrder()).thenReturn(new BigInteger(a));
         ECPrivateKey privateKey = mock(ECPrivateKey.class);
         ECDSAKeyProvider provider = ECDSAAlgorithm.providerForKeys(publicKey, privateKey);
-        Algorithm algorithm = new ECDSAAlgorithm(crypto, "some-alg", "some-algorithm", 32, provider);
+        Algorithm algorithm = new ECDSAAlgorithm(crypto, "some-alg", "some-algorithm", CurveParams.P256, provider);
         String jwt = "eyJhbGciOiJFUzI1NiJ9.eyJpc3MiOiJhdXRoMCJ9.4iVk3-Y0v4RT4_9IaQlp-8dZ_4fsTzIylgrPTDLrEvTHBTyVS3tgPbr2_IZfLETtiKRqCg0aQ5sh9eIsTTwB1g";
         algorithm.verify(JWT.decode(jwt));
     }
@@ -510,7 +510,7 @@ public class ECDSABouncyCastleProviderTests {
         when(publicKey.getParams().getOrder()).thenReturn(new BigInteger(a));
         ECPrivateKey privateKey = mock(ECPrivateKey.class);
         ECDSAKeyProvider provider = ECDSAAlgorithm.providerForKeys(publicKey, privateKey);
-        Algorithm algorithm = new ECDSAAlgorithm(crypto, "some-alg", "some-algorithm", 32, provider);
+        Algorithm algorithm = new ECDSAAlgorithm(crypto, "some-alg", "some-algorithm", CurveParams.P256, provider);
         String jwt = "eyJhbGciOiJFUzI1NiJ9.eyJpc3MiOiJhdXRoMCJ9.4iVk3-Y0v4RT4_9IaQlp-8dZ_4fsTzIylgrPTDLrEvTHBTyVS3tgPbr2_IZfLETtiKRqCg0aQ5sh9eIsTTwB1g";
         algorithm.verify(JWT.decode(jwt));
     }
@@ -532,7 +532,7 @@ public class ECDSABouncyCastleProviderTests {
         when(publicKey.getParams().getOrder()).thenReturn(new BigInteger(a));
         ECPrivateKey privateKey = mock(ECPrivateKey.class);
         ECDSAKeyProvider provider = ECDSAAlgorithm.providerForKeys(publicKey, privateKey);
-        Algorithm algorithm = new ECDSAAlgorithm(crypto, "some-alg", "some-algorithm", 32, provider);
+        Algorithm algorithm = new ECDSAAlgorithm(crypto, "some-alg", "some-algorithm", CurveParams.P256, provider);
         String jwt = "eyJhbGciOiJFUzI1NiJ9.eyJpc3MiOiJhdXRoMCJ9.4iVk3-Y0v4RT4_9IaQlp-8dZ_4fsTzIylgrPTDLrEvTHBTyVS3tgPbr2_IZfLETtiKRqCg0aQ5sh9eIsTTwB1g";
         algorithm.verify(JWT.decode(jwt));
     }
@@ -731,7 +731,7 @@ public class ECDSABouncyCastleProviderTests {
         ECPublicKey publicKey = mock(ECPublicKey.class);
         ECPrivateKey privateKey = mock(ECPrivateKey.class);
         ECDSAKeyProvider provider = ECDSAAlgorithm.providerForKeys(publicKey, privateKey);
-        Algorithm algorithm = new ECDSAAlgorithm(crypto, "some-alg", "some-algorithm", 32, provider);
+        Algorithm algorithm = new ECDSAAlgorithm(crypto, "some-alg", "some-algorithm", CurveParams.P256, provider);
         algorithm.sign(ES256Header.getBytes(StandardCharsets.UTF_8), new byte[0]);
     }
 
@@ -748,7 +748,7 @@ public class ECDSABouncyCastleProviderTests {
         ECPublicKey publicKey = mock(ECPublicKey.class);
         ECPrivateKey privateKey = mock(ECPrivateKey.class);
         ECDSAKeyProvider provider = ECDSAAlgorithm.providerForKeys(publicKey, privateKey);
-        Algorithm algorithm = new ECDSAAlgorithm(crypto, "some-alg", "some-algorithm", 32, provider);
+        Algorithm algorithm = new ECDSAAlgorithm(crypto, "some-alg", "some-algorithm", CurveParams.P256, provider);
         algorithm.sign(ES256Header.getBytes(StandardCharsets.UTF_8), new byte[0]);
     }
 
@@ -765,7 +765,7 @@ public class ECDSABouncyCastleProviderTests {
         ECPublicKey publicKey = mock(ECPublicKey.class);
         ECPrivateKey privateKey = mock(ECPrivateKey.class);
         ECDSAKeyProvider provider = ECDSAAlgorithm.providerForKeys(publicKey, privateKey);
-        Algorithm algorithm = new ECDSAAlgorithm(crypto, "some-alg", "some-algorithm", 32, provider);
+        Algorithm algorithm = new ECDSAAlgorithm(crypto, "some-alg", "some-algorithm", CurveParams.P256, provider);
         algorithm.sign(ES256Header.getBytes(StandardCharsets.UTF_8), new byte[0]);
     }
 
@@ -774,7 +774,7 @@ public class ECDSABouncyCastleProviderTests {
         ECPublicKey publicKey = mock(ECPublicKey.class);
         ECPrivateKey privateKey = mock(ECPrivateKey.class);
         ECDSAKeyProvider provider = ECDSAAlgorithm.providerForKeys(publicKey, privateKey);
-        Algorithm algorithm = new ECDSAAlgorithm("some-alg", "some-algorithm", 32, provider);
+        Algorithm algorithm = new ECDSAAlgorithm("some-alg", "some-algorithm", CurveParams.P256, provider);
 
         assertThat(algorithm.getSigningKeyId(), is(nullValue()));
     }
@@ -783,7 +783,7 @@ public class ECDSABouncyCastleProviderTests {
     public void shouldReturnSigningKeyIdFromProvider() {
         ECDSAKeyProvider provider = mock(ECDSAKeyProvider.class);
         when(provider.getPrivateKeyId()).thenReturn("keyId");
-        Algorithm algorithm = new ECDSAAlgorithm("some-alg", "some-algorithm", 32, provider);
+        Algorithm algorithm = new ECDSAAlgorithm("some-alg", "some-algorithm", CurveParams.P256, provider);
 
         assertThat(algorithm.getSigningKeyId(), is("keyId"));
     }

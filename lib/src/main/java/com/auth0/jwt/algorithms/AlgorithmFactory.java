@@ -76,7 +76,7 @@ public final class AlgorithmFactory {
     }
 
     public static Algorithm ECDSA256(ECDSAKeyProvider keyProvider) throws IllegalArgumentException {
-        return new ECDSAAlgorithm("ES256", "SHA256withECDSA", 32, keyProvider);
+        return new ECDSAAlgorithm("ES256", "SHA256withECDSA", CurveParams.P256, keyProvider);
     }
 
     public static Algorithm ECDSA256(ECPublicKey publicKey, ECPrivateKey privateKey) throws IllegalArgumentException {
@@ -90,7 +90,7 @@ public final class AlgorithmFactory {
     }
 
     public static Algorithm ECDSA384(ECDSAKeyProvider keyProvider) throws IllegalArgumentException {
-        return new ECDSAAlgorithm("ES384", "SHA384withECDSA", 48, keyProvider);
+        return new ECDSAAlgorithm("ES384", "SHA384withECDSA", CurveParams.P384, keyProvider);
     }
 
     public static Algorithm ECDSA384(ECPublicKey publicKey, ECPrivateKey privateKey) throws IllegalArgumentException {
@@ -104,7 +104,7 @@ public final class AlgorithmFactory {
     }
 
     public static Algorithm ECDSA512(ECDSAKeyProvider keyProvider) throws IllegalArgumentException {
-        return new ECDSAAlgorithm("ES512", "SHA512withECDSA", 66, keyProvider);
+        return new ECDSAAlgorithm("ES512", "SHA512withECDSA", CurveParams.P521, keyProvider);
     }
 
     public static Algorithm ECDSA512(ECPublicKey publicKey, ECPrivateKey privateKey) throws IllegalArgumentException {
