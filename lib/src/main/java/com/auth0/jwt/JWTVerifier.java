@@ -55,7 +55,7 @@ public final class JWTVerifier implements com.auth0.jwt.interfaces.JWTVerifier {
     public static class BaseVerification implements Verification {
         private final Algorithm algorithm;
         private final List<ExpectedCheckHolder> expectedChecks;
-        private long defaultLeeway;
+        private Duration defaultLeeway;
         private final Map<String, Long> customLeeways;
         private boolean ignoreIssuedAt;
         private Clock clock;
@@ -68,7 +68,7 @@ public final class JWTVerifier implements com.auth0.jwt.interfaces.JWTVerifier {
             this.algorithm = algorithm;
             this.expectedChecks = new ArrayList<>();
             this.customLeeways = new HashMap<>();
-            this.defaultLeeway = 0;
+            this.defaultLeeway = Duration.ZERO;
         }
 
         @Override
@@ -129,7 +129,7 @@ public final class JWTVerifier implements com.auth0.jwt.interfaces.JWTVerifier {
         @Override
         public Verification acceptLeeway(long leeway) throws IllegalArgumentException {
             assertPositive(leeway);
-            this.defaultLeeway = leeway;
+            this.defaultLeeway = Duration.ofSeconds(leeway);
             return this;
         }
 
@@ -296,7 +296,7 @@ public final class JWTVerifier implements com.auth0.jwt.interfaces.JWTVerifier {
          * @return Leeway value set for the claim
          */
         public long getLeewayFor(String name) {
-            return customLeeways.getOrDefault(name, defaultLeeway);
+            return customLeeways.getOrDefault(name, defaultLeeway.getSeconds());
         }
 
         private void addMandatoryClaimChecks() {
