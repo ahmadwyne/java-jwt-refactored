@@ -2,7 +2,10 @@ package com.auth0.jwt;
 
 import com.auth0.jwt.exceptions.JWTDecodeException;
 
-abstract class TokenUtils {
+class TokenUtils {
+
+    // utility class, not instantiable
+    private TokenUtils() {}
 
     /**
      * Splits the given token on the "." chars into a JwtParts with header, payload, and signature.
