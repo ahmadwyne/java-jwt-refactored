@@ -38,7 +38,7 @@ public class JWTParser implements JWTPartsParser {
     @Override
     public Payload parsePayload(String json) throws JWTDecodeException {
         if (json == null) {
-            throw decodeException();
+            throw decodeException(null);
         }
 
         try {
@@ -51,7 +51,7 @@ public class JWTParser implements JWTPartsParser {
     @Override
     public Header parseHeader(String json) throws JWTDecodeException {
         if (json == null) {
-            throw decodeException();
+            throw decodeException(null);
         }
 
         try {
@@ -80,10 +80,6 @@ public class JWTParser implements JWTPartsParser {
         addDeserializers(mapper);
 
         return mapper;
-    }
-
-    private static JWTDecodeException decodeException() {
-        return decodeException(null);
     }
 
     private static JWTDecodeException decodeException(String json) {
