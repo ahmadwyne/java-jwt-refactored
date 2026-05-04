@@ -25,6 +25,7 @@ final class JWTDecoder implements DecodedJWT, Serializable {
 
     private static final long serialVersionUID = 1873362438023312895L;
 
+    private final String token;
     private final JwtParts parts;
     private final Header header;
     private final Payload payload;
@@ -34,6 +35,7 @@ final class JWTDecoder implements DecodedJWT, Serializable {
     }
 
     JWTDecoder(JWTParser converter, String jwt) throws JWTDecodeException {
+        token = jwt;
         parts = TokenUtils.splitToken(jwt);
         String headerJson;
         String payloadJson;
@@ -151,6 +153,6 @@ final class JWTDecoder implements DecodedJWT, Serializable {
 
     @Override
     public String getToken() {
-        return String.format("%s.%s.%s", parts.header, parts.payload, parts.signature);
+        return token;
     }
 }
