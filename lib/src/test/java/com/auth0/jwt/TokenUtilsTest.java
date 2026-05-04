@@ -16,49 +16,45 @@ public class TokenUtilsTest {
     @Test
     public void toleratesEmptyFirstPart() {
         String token = ".eyJpc3MiOiJhdXRoMCJ9.W1mx_Y0hbAMbPmfW9whT605AAcxB7REFuJiDAHk2Sdc";
-        String[] parts = TokenUtils.splitToken(token);
+        JwtParts parts = TokenUtils.splitToken(token);
 
         assertThat(parts, is(notNullValue()));
-        assertThat(parts, is(arrayWithSize(3)));
-        assertThat(parts[0], is(""));
-        assertThat(parts[1], is("eyJpc3MiOiJhdXRoMCJ9"));
-        assertThat(parts[2], is("W1mx_Y0hbAMbPmfW9whT605AAcxB7REFuJiDAHk2Sdc"));
+        assertThat(parts.header, is(""));
+        assertThat(parts.payload, is("eyJpc3MiOiJhdXRoMCJ9"));
+        assertThat(parts.signature, is("W1mx_Y0hbAMbPmfW9whT605AAcxB7REFuJiDAHk2Sdc"));
     }
 
     @Test
     public void toleratesEmptySecondPart() {
         String token = "eyJhbGciOiJub25lIiwidHlwIjoiSldUIn0..W1mx_Y0hbAMbPmfW9whT605AAcxB7REFuJiDAHk2Sdc";
-        String[] parts = TokenUtils.splitToken(token);
+        JwtParts parts = TokenUtils.splitToken(token);
 
         assertThat(parts, is(notNullValue()));
-        assertThat(parts, is(arrayWithSize(3)));
-        assertThat(parts[0], is("eyJhbGciOiJub25lIiwidHlwIjoiSldUIn0"));
-        assertThat(parts[1], is(""));
-        assertThat(parts[2], is("W1mx_Y0hbAMbPmfW9whT605AAcxB7REFuJiDAHk2Sdc"));
+        assertThat(parts.header, is("eyJhbGciOiJub25lIiwidHlwIjoiSldUIn0"));
+        assertThat(parts.payload, is(""));
+        assertThat(parts.signature, is("W1mx_Y0hbAMbPmfW9whT605AAcxB7REFuJiDAHk2Sdc"));
     }
 
     @Test
     public void shouldSplitToken() {
         String token = "eyJhbGciOiJub25lIiwidHlwIjoiSldUIn0.eyJpc3MiOiJhdXRoMCJ9.W1mx_Y0hbAMbPmfW9whT605AAcxB7REFuJiDAHk2Sdc";
-        String[] parts = TokenUtils.splitToken(token);
+        JwtParts parts = TokenUtils.splitToken(token);
 
         assertThat(parts, is(notNullValue()));
-        assertThat(parts, is(arrayWithSize(3)));
-        assertThat(parts[0], is("eyJhbGciOiJub25lIiwidHlwIjoiSldUIn0"));
-        assertThat(parts[1], is("eyJpc3MiOiJhdXRoMCJ9"));
-        assertThat(parts[2], is("W1mx_Y0hbAMbPmfW9whT605AAcxB7REFuJiDAHk2Sdc"));
+        assertThat(parts.header, is("eyJhbGciOiJub25lIiwidHlwIjoiSldUIn0"));
+        assertThat(parts.payload, is("eyJpc3MiOiJhdXRoMCJ9"));
+        assertThat(parts.signature, is("W1mx_Y0hbAMbPmfW9whT605AAcxB7REFuJiDAHk2Sdc"));
     }
 
     @Test
     public void shouldSplitTokenWithEmptySignature() {
         String token = "eyJhbGciOiJub25lIiwidHlwIjoiSldUIn0.eyJpc3MiOiJhdXRoMCJ9.";
-        String[] parts = TokenUtils.splitToken(token);
+        JwtParts parts = TokenUtils.splitToken(token);
 
         assertThat(parts, is(notNullValue()));
-        assertThat(parts, is(arrayWithSize(3)));
-        assertThat(parts[0], is("eyJhbGciOiJub25lIiwidHlwIjoiSldUIn0"));
-        assertThat(parts[1], is("eyJpc3MiOiJhdXRoMCJ9"));
-        assertThat(parts[2], is(emptyString()));
+        assertThat(parts.header, is("eyJhbGciOiJub25lIiwidHlwIjoiSldUIn0"));
+        assertThat(parts.payload, is("eyJpc3MiOiJhdXRoMCJ9"));
+        assertThat(parts.signature, is(emptyString()));
     }
 
     @Test

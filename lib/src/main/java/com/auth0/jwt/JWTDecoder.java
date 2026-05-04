@@ -25,7 +25,7 @@ final class JWTDecoder implements DecodedJWT, Serializable {
 
     private static final long serialVersionUID = 1873362438023312895L;
 
-    private final String[] parts;
+    private final JwtParts parts;
     private final Header header;
     private final Payload payload;
 
@@ -38,8 +38,8 @@ final class JWTDecoder implements DecodedJWT, Serializable {
         String headerJson;
         String payloadJson;
         try {
-            headerJson = new String(Base64.getUrlDecoder().decode(parts[0]), StandardCharsets.UTF_8);
-            payloadJson = new String(Base64.getUrlDecoder().decode(parts[1]), StandardCharsets.UTF_8);
+            headerJson = new String(Base64.getUrlDecoder().decode(parts.header), StandardCharsets.UTF_8);
+            payloadJson = new String(Base64.getUrlDecoder().decode(parts.payload), StandardCharsets.UTF_8);
         } catch (NullPointerException e) {
             throw new JWTDecodeException("The UTF-8 Charset isn't initialized.", e);
         } catch (IllegalArgumentException e) {
@@ -136,21 +136,21 @@ final class JWTDecoder implements DecodedJWT, Serializable {
 
     @Override
     public String getHeader() {
-        return parts[0];
+        return parts.header;
     }
 
     @Override
     public String getPayload() {
-        return parts[1];
+        return parts.payload;
     }
 
     @Override
     public String getSignature() {
-        return parts[2];
+        return parts.signature;
     }
 
     @Override
     public String getToken() {
-        return String.format("%s.%s.%s", parts[0], parts[1], parts[2]);
+        return String.format("%s.%s.%s", parts.header, parts.payload, parts.signature);
     }
 }

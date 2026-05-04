@@ -5,13 +5,13 @@ import com.auth0.jwt.exceptions.JWTDecodeException;
 abstract class TokenUtils {
 
     /**
-     * Splits the given token on the "." chars into a String array with 3 parts.
+     * Splits the given token on the "." chars into a JwtParts with header, payload, and signature.
      *
      * @param token the string to split.
-     * @return the array representing the 3 parts of the token.
+     * @return the JwtParts representing the 3 parts of the token.
      * @throws JWTDecodeException if the Token doesn't have 3 parts.
      */
-    static String[] splitToken(String token) throws JWTDecodeException {
+    static JwtParts splitToken(String token) throws JWTDecodeException {
         if (token == null) {
             throw new JWTDecodeException("The token is null.");
         }
@@ -33,12 +33,10 @@ abstract class TokenUtils {
             throw wrongNumberOfParts("> 3");
         }
 
-        String[] parts = new String[3];
-        parts[0] = token.substring(0, firstPeriodIndex);
-        parts[1] = token.substring(firstPeriodIndex + 1, secondPeriodIndex);
-        parts[2] = token.substring(secondPeriodIndex + 1);
-
-        return parts;
+        return new JwtParts(
+                token.substring(0, firstPeriodIndex),
+                token.substring(firstPeriodIndex + 1, secondPeriodIndex),
+                token.substring(secondPeriodIndex + 1));
     }
 
     private static JWTDecodeException wrongNumberOfParts(Object partCount) {
