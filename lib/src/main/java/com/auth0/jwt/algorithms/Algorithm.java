@@ -27,7 +27,7 @@ public abstract class Algorithm {
      * @throws IllegalArgumentException if the provided Key is null.
      */
     public static Algorithm RSA256(RSAKeyProvider keyProvider) throws IllegalArgumentException {
-        return new RSAAlgorithm("RS256", "SHA256withRSA", keyProvider);
+        return AlgorithmFactory.RSA256(keyProvider);
     }
 
     /**
@@ -39,7 +39,7 @@ public abstract class Algorithm {
      * @throws IllegalArgumentException if both provided Keys are null.
      */
     public static Algorithm RSA256(RSAPublicKey publicKey, RSAPrivateKey privateKey) throws IllegalArgumentException {
-        return RSA256(RSAAlgorithm.providerForKeys(publicKey, privateKey));
+        return AlgorithmFactory.RSA256(publicKey, privateKey);
     }
 
     /**
@@ -50,9 +50,7 @@ public abstract class Algorithm {
      * @throws IllegalArgumentException if the Key Provider is null.
      */
     public static Algorithm RSA256(RSAKey key) throws IllegalArgumentException {
-        RSAPublicKey publicKey = key instanceof RSAPublicKey ? (RSAPublicKey) key : null;
-        RSAPrivateKey privateKey = key instanceof RSAPrivateKey ? (RSAPrivateKey) key : null;
-        return RSA256(publicKey, privateKey);
+        return AlgorithmFactory.RSA256(key);
     }
 
     /**
@@ -63,7 +61,7 @@ public abstract class Algorithm {
      * @throws IllegalArgumentException if the Key Provider is null.
      */
     public static Algorithm RSA384(RSAKeyProvider keyProvider) throws IllegalArgumentException {
-        return new RSAAlgorithm("RS384", "SHA384withRSA", keyProvider);
+        return AlgorithmFactory.RSA384(keyProvider);
     }
 
     /**
@@ -75,7 +73,7 @@ public abstract class Algorithm {
      * @throws IllegalArgumentException if both provided Keys are null.
      */
     public static Algorithm RSA384(RSAPublicKey publicKey, RSAPrivateKey privateKey) throws IllegalArgumentException {
-        return RSA384(RSAAlgorithm.providerForKeys(publicKey, privateKey));
+        return AlgorithmFactory.RSA384(publicKey, privateKey);
     }
 
     /**
@@ -86,9 +84,7 @@ public abstract class Algorithm {
      * @throws IllegalArgumentException if the provided Key is null.
      */
     public static Algorithm RSA384(RSAKey key) throws IllegalArgumentException {
-        RSAPublicKey publicKey = key instanceof RSAPublicKey ? (RSAPublicKey) key : null;
-        RSAPrivateKey privateKey = key instanceof RSAPrivateKey ? (RSAPrivateKey) key : null;
-        return RSA384(publicKey, privateKey);
+        return AlgorithmFactory.RSA384(key);
     }
 
     /**
@@ -99,7 +95,7 @@ public abstract class Algorithm {
      * @throws IllegalArgumentException if the Key Provider is null.
      */
     public static Algorithm RSA512(RSAKeyProvider keyProvider) throws IllegalArgumentException {
-        return new RSAAlgorithm("RS512", "SHA512withRSA", keyProvider);
+        return AlgorithmFactory.RSA512(keyProvider);
     }
 
     /**
@@ -111,7 +107,7 @@ public abstract class Algorithm {
      * @throws IllegalArgumentException if both provided Keys are null.
      */
     public static Algorithm RSA512(RSAPublicKey publicKey, RSAPrivateKey privateKey) throws IllegalArgumentException {
-        return RSA512(RSAAlgorithm.providerForKeys(publicKey, privateKey));
+        return AlgorithmFactory.RSA512(publicKey, privateKey);
     }
 
     /**
@@ -122,9 +118,7 @@ public abstract class Algorithm {
      * @throws IllegalArgumentException if the provided Key is null.
      */
     public static Algorithm RSA512(RSAKey key) throws IllegalArgumentException {
-        RSAPublicKey publicKey = key instanceof RSAPublicKey ? (RSAPublicKey) key : null;
-        RSAPrivateKey privateKey = key instanceof RSAPrivateKey ? (RSAPrivateKey) key : null;
-        return RSA512(publicKey, privateKey);
+        return AlgorithmFactory.RSA512(key);
     }
 
     /**
@@ -136,7 +130,7 @@ public abstract class Algorithm {
      * @throws IllegalArgumentException if the provided Secret is null.
      */
     public static Algorithm HMAC256(String secret) throws IllegalArgumentException {
-        return new HMACAlgorithm("HS256", "HmacSHA256", secret);
+        return AlgorithmFactory.HMAC256(secret);
     }
 
     /**
@@ -148,7 +142,7 @@ public abstract class Algorithm {
      * @throws IllegalArgumentException if the provided Secret is null.
      */
     public static Algorithm HMAC256(byte[] secret) throws IllegalArgumentException {
-        return new HMACAlgorithm("HS256", "HmacSHA256", secret);
+        return AlgorithmFactory.HMAC256(secret);
     }
 
     /**
@@ -160,7 +154,7 @@ public abstract class Algorithm {
      * @throws IllegalArgumentException if the provided Secret is null.
      */
     public static Algorithm HMAC384(String secret) throws IllegalArgumentException {
-        return new HMACAlgorithm("HS384", "HmacSHA384", secret);
+        return AlgorithmFactory.HMAC384(secret);
     }
 
     /**
@@ -172,7 +166,7 @@ public abstract class Algorithm {
      * @throws IllegalArgumentException if the provided Secret is null.
      */
     public static Algorithm HMAC384(byte[] secret) throws IllegalArgumentException {
-        return new HMACAlgorithm("HS384", "HmacSHA384", secret);
+        return AlgorithmFactory.HMAC384(secret);
     }
 
     /**
@@ -184,7 +178,7 @@ public abstract class Algorithm {
      * @throws IllegalArgumentException if the provided Secret is null.
      */
     public static Algorithm HMAC512(String secret) throws IllegalArgumentException {
-        return new HMACAlgorithm("HS512", "HmacSHA512", secret);
+        return AlgorithmFactory.HMAC512(secret);
     }
 
     /**
@@ -196,7 +190,7 @@ public abstract class Algorithm {
      * @throws IllegalArgumentException if the provided Secret is null.
      */
     public static Algorithm HMAC512(byte[] secret) throws IllegalArgumentException {
-        return new HMACAlgorithm("HS512", "HmacSHA512", secret);
+        return AlgorithmFactory.HMAC512(secret);
     }
 
 
@@ -208,7 +202,7 @@ public abstract class Algorithm {
      * @throws IllegalArgumentException if the Key Provider is null.
      */
     public static Algorithm ECDSA256(ECDSAKeyProvider keyProvider) throws IllegalArgumentException {
-        return new ECDSAAlgorithm("ES256", "SHA256withECDSA", 32, keyProvider);
+        return AlgorithmFactory.ECDSA256(keyProvider);
     }
 
     /**
@@ -220,7 +214,7 @@ public abstract class Algorithm {
      * @throws IllegalArgumentException if the provided Key is null.
      */
     public static Algorithm ECDSA256(ECPublicKey publicKey, ECPrivateKey privateKey) throws IllegalArgumentException {
-        return ECDSA256(ECDSAAlgorithm.providerForKeys(publicKey, privateKey));
+        return AlgorithmFactory.ECDSA256(publicKey, privateKey);
     }
 
     /**
@@ -231,9 +225,7 @@ public abstract class Algorithm {
      * @throws IllegalArgumentException if the provided Key is null.
      */
     public static Algorithm ECDSA256(ECKey key) throws IllegalArgumentException {
-        ECPublicKey publicKey = key instanceof ECPublicKey ? (ECPublicKey) key : null;
-        ECPrivateKey privateKey = key instanceof ECPrivateKey ? (ECPrivateKey) key : null;
-        return ECDSA256(publicKey, privateKey);
+        return AlgorithmFactory.ECDSA256(key);
     }
 
     /**
@@ -244,7 +236,7 @@ public abstract class Algorithm {
      * @throws IllegalArgumentException if the Key Provider is null.
      */
     public static Algorithm ECDSA384(ECDSAKeyProvider keyProvider) throws IllegalArgumentException {
-        return new ECDSAAlgorithm("ES384", "SHA384withECDSA", 48, keyProvider);
+        return AlgorithmFactory.ECDSA384(keyProvider);
     }
 
     /**
@@ -256,7 +248,7 @@ public abstract class Algorithm {
      * @throws IllegalArgumentException if the provided Key is null.
      */
     public static Algorithm ECDSA384(ECPublicKey publicKey, ECPrivateKey privateKey) throws IllegalArgumentException {
-        return ECDSA384(ECDSAAlgorithm.providerForKeys(publicKey, privateKey));
+        return AlgorithmFactory.ECDSA384(publicKey, privateKey);
     }
 
     /**
@@ -267,9 +259,7 @@ public abstract class Algorithm {
      * @throws IllegalArgumentException if the provided Key is null.
      */
     public static Algorithm ECDSA384(ECKey key) throws IllegalArgumentException {
-        ECPublicKey publicKey = key instanceof ECPublicKey ? (ECPublicKey) key : null;
-        ECPrivateKey privateKey = key instanceof ECPrivateKey ? (ECPrivateKey) key : null;
-        return ECDSA384(publicKey, privateKey);
+        return AlgorithmFactory.ECDSA384(key);
     }
 
     /**
@@ -280,7 +270,7 @@ public abstract class Algorithm {
      * @throws IllegalArgumentException if the Key Provider is null.
      */
     public static Algorithm ECDSA512(ECDSAKeyProvider keyProvider) throws IllegalArgumentException {
-        return new ECDSAAlgorithm("ES512", "SHA512withECDSA", 66, keyProvider);
+        return AlgorithmFactory.ECDSA512(keyProvider);
     }
 
     /**
@@ -292,7 +282,7 @@ public abstract class Algorithm {
      * @throws IllegalArgumentException if the provided Key is null.
      */
     public static Algorithm ECDSA512(ECPublicKey publicKey, ECPrivateKey privateKey) throws IllegalArgumentException {
-        return ECDSA512(ECDSAAlgorithm.providerForKeys(publicKey, privateKey));
+        return AlgorithmFactory.ECDSA512(publicKey, privateKey);
     }
 
     /**
@@ -303,14 +293,12 @@ public abstract class Algorithm {
      * @throws IllegalArgumentException if the provided Key is null.
      */
     public static Algorithm ECDSA512(ECKey key) throws IllegalArgumentException {
-        ECPublicKey publicKey = key instanceof ECPublicKey ? (ECPublicKey) key : null;
-        ECPrivateKey privateKey = key instanceof ECPrivateKey ? (ECPrivateKey) key : null;
-        return ECDSA512(publicKey, privateKey);
+        return AlgorithmFactory.ECDSA512(key);
     }
 
 
     public static Algorithm none() {
-        return new NoneAlgorithm();
+        return AlgorithmFactory.none();
     }
 
     protected Algorithm(String name, String description) {
