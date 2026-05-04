@@ -1,6 +1,5 @@
 package com.auth0.jwt.algorithms;
 
-import com.auth0.jwt.exceptions.SignatureGenerationException;
 import com.auth0.jwt.exceptions.SignatureVerificationException;
 import com.auth0.jwt.interfaces.DecodedJWT;
 import com.auth0.jwt.interfaces.ECDSAKeyProvider;
@@ -18,21 +17,14 @@ import java.util.Base64;
  * <p>
  * This class is thread-safe.
  */
-class ECDSAAlgorithm extends Algorithm {
+class ECDSAAlgorithm extends AsymmetricAlgorithm<ECPublicKey, ECPrivateKey> {
 
-    private final ECDSAKeyProvider keyProvider;
-    private final CryptoHelper crypto;
     private final int ecNumberSize;
 
     //Visible for testing
     ECDSAAlgorithm(CryptoHelper crypto, String id, String algorithm, int ecNumberSize, ECDSAKeyProvider keyProvider)
             throws IllegalArgumentException {
-        super(id, algorithm);
-        if (keyProvider == null) {
-            throw new IllegalArgumentException("The Key Provider cannot be null.");
-        }
-        this.keyProvider = keyProvider;
-        this.crypto = crypto;
+        super(crypto, id, algorithm, keyProvider);
         this.ecNumberSize = ecNumberSize;
     }
 
@@ -63,36 +55,15 @@ class ECDSAAlgorithm extends Algorithm {
     }
 
     @Override
-    public byte[] sign(byte[] headerBytes, byte[] payloadBytes) throws SignatureGenerationException {
-        try {
-            ECPrivateKey privateKey = keyProvider.getPrivateKey();
-            if (privateKey == null) {
-                throw new IllegalStateException("The given Private Key is null.");
-            }
-            byte[] signature = crypto.createSignatureFor(getJcaAlgorithmName(), privateKey, headerBytes, payloadBytes);
-            return DERToJOSE(signature);
-        } catch (NoSuchAlgorithmException | SignatureException | InvalidKeyException | IllegalStateException e) {
-            throw new SignatureGenerationException(this, e);
-        }
+    protected byte[] doSign(ECPrivateKey privateKey, byte[] headerBytes, byte[] payloadBytes)
+            throws NoSuchAlgorithmException, SignatureException, InvalidKeyException {
+        return DERToJOSE(crypto.createSignatureFor(getJcaAlgorithmName(), privateKey, headerBytes, payloadBytes));
     }
 
     @Override
-    public byte[] sign(byte[] contentBytes) throws SignatureGenerationException {
-        try {
-            ECPrivateKey privateKey = keyProvider.getPrivateKey();
-            if (privateKey == null) {
-                throw new IllegalStateException("The given Private Key is null.");
-            }
-            byte[] signature = crypto.createSignatureFor(getJcaAlgorithmName(), privateKey, contentBytes);
-            return DERToJOSE(signature);
-        } catch (NoSuchAlgorithmException | SignatureException | InvalidKeyException | IllegalStateException e) {
-            throw new SignatureGenerationException(this, e);
-        }
-    }
-
-    @Override
-    public String getSigningKeyId() {
-        return keyProvider.getPrivateKeyId();
+    protected byte[] doSign(ECPrivateKey privateKey, byte[] contentBytes)
+            throws NoSuchAlgorithmException, SignatureException, InvalidKeyException {
+        return DERToJOSE(crypto.createSignatureFor(getJcaAlgorithmName(), privateKey, contentBytes));
     }
 
     //Visible for testing
