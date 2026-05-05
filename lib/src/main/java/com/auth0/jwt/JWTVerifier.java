@@ -58,7 +58,7 @@ public final class JWTVerifier implements com.auth0.jwt.interfaces.JWTVerifier {
         private Duration defaultLeeway;
         private final Map<String, Long> customLeeways;
         private boolean ignoreIssuedAt;
-        private Clock clock;
+        private ClaimVerificationHelper claimHelper;
 
         BaseVerification(Algorithm algorithm) throws IllegalArgumentException {
             if (algorithm == null) {
@@ -284,7 +284,7 @@ public final class JWTVerifier implements com.auth0.jwt.interfaces.JWTVerifier {
          * @return a new JWTVerifier instance with a custom {@link java.time.Clock}
          */
         public JWTVerifier build(Clock clock) {
-            this.clock = clock;
+            this.claimHelper = new ClaimVerificationHelper(clock);
             addMandatoryClaimChecks();
             return new JWTVerifier(algorithm, expectedChecks);
         }
@@ -296,7 +296,7 @@ public final class JWTVerifier implements com.auth0.jwt.interfaces.JWTVerifier {
          * @return Leeway value set for the claim
          */
         public long getLeewayFor(String name) {
-            return customLeeways.getOrDefault(name, defaultLeeway.getSeconds());
+            return ClaimVerificationHelper.getLeewayFor(name, customLeeways, defaultLeeway);
         }
 
         private void addMandatoryClaimChecks() {
@@ -305,12 +305,12 @@ public final class JWTVerifier implements com.auth0.jwt.interfaces.JWTVerifier {
             long issuedAtLeeway = getLeewayFor(RegisteredClaims.ISSUED_AT);
 
             expectedChecks.add(constructExpectedCheck(RegisteredClaims.EXPIRES_AT, (claim, decodedJWT) ->
-                    assertValidExpiresAtClaim(claim, expiresAtLeeway)));
+                    claimHelper.assertValidExpiresAtClaim(claim, expiresAtLeeway)));
             expectedChecks.add(constructExpectedCheck(RegisteredClaims.NOT_BEFORE, (claim, decodedJWT) ->
-                    assertValidNotBeforeClaim(RegisteredClaims.NOT_BEFORE, claim, notBeforeLeeway)));
+                    claimHelper.assertValidNotBeforeClaim(RegisteredClaims.NOT_BEFORE, claim, notBeforeLeeway)));
             if (!ignoreIssuedAt) {
                 expectedChecks.add(constructExpectedCheck(RegisteredClaims.ISSUED_AT, (claim, decodedJWT) ->
-                        assertValidNotBeforeClaim(RegisteredClaims.ISSUED_AT, claim, issuedAtLeeway)));
+                        claimHelper.assertValidNotBeforeClaim(RegisteredClaims.ISSUED_AT, claim, issuedAtLeeway)));
             }
         }
 
@@ -334,33 +334,6 @@ public final class JWTVerifier implements com.auth0.jwt.interfaces.JWTVerifier {
             }
             List<Object> valueArr = Arrays.asList(expectedClaimValue);
             return claimArr.containsAll(valueArr);
-        }
-
-        private boolean assertValidExpiresAtClaim(Claim claim, long leeway) {
-            Instant claimVal = claim.asInstant();
-            Instant now = clock.instant().truncatedTo(ChronoUnit.SECONDS);
-            if (!assertInstantIsFuture(claimVal, leeway, now)) {
-                throw new TokenExpiredException(String.format("The Token has expired on %s.", claimVal), claimVal);
-            }
-            return true;
-        }
-
-        private boolean assertValidNotBeforeClaim(String claimName, Claim claim, long leeway) {
-            Instant claimVal = claim.asInstant();
-            Instant now = clock.instant().truncatedTo(ChronoUnit.SECONDS);
-            if (!assertInstantIsLessThanOrEqualToNow(claimVal, leeway, now)) {
-                throw new IncorrectClaimException(
-                        String.format("The Token can't be used before %s.", claimVal), claimName, claim);
-            }
-            return true;
-        }
-
-        private boolean assertInstantIsFuture(Instant claimVal, long leeway, Instant now) {
-            return claimVal == null || now.minus(Duration.ofSeconds(leeway)).isBefore(claimVal);
-        }
-
-        private boolean assertInstantIsLessThanOrEqualToNow(Instant claimVal, long leeway, Instant now) {
-            return !(claimVal != null && now.plus(Duration.ofSeconds(leeway)).isBefore(claimVal));
         }
 
         private boolean assertValidAudienceClaim(
