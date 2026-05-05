@@ -13,7 +13,6 @@ import com.fasterxml.jackson.databind.module.SimpleModule;
 import java.nio.charset.StandardCharsets;
 import java.time.Instant;
 import java.util.*;
-import java.util.Map.Entry;
 
 /**
  * The JWTCreator class holds the sign method to generate a complete JWT (with Signature)
@@ -364,7 +363,7 @@ public final class JWTCreator {
         public Builder withClaim(String name, Map<String, ?> map) throws IllegalArgumentException {
             assertNonNull(name);
             // validate map contents
-            if (map != null && !validateClaim(map)) {
+            if (map != null && !ClaimValidator.validateClaim(map)) {
                 throw new IllegalArgumentException("Expected map containing Map, List, Boolean, Integer, "
                         + "Long, Double, String and Date");
             }
@@ -388,7 +387,7 @@ public final class JWTCreator {
         public Builder withClaim(String name, List<?> list) throws IllegalArgumentException {
             assertNonNull(name);
             // validate list contents
-            if (list != null && !validateClaim(list)) {
+            if (list != null && !ClaimValidator.validateClaim(list)) {
                 throw new IllegalArgumentException("Expected list containing Map, List, Boolean, Integer, "
                         + "Long, Double, String and Date");
             }
@@ -475,7 +474,7 @@ public final class JWTCreator {
                 return this;
             }
 
-            if (!validatePayload(payloadClaims)) {
+            if (!ClaimValidator.validatePayload(payloadClaims)) {
                 throw new IllegalArgumentException("Claim values must only be of types Map, List, Boolean, Integer, "
                         + "Long, Double, String, Date, Instant, and Null");
             }
@@ -512,72 +511,6 @@ public final class JWTCreator {
                 return withPayload(payloadClaims);
             } catch (JsonProcessingException e) {
                 throw new IllegalArgumentException("Invalid payload JSON", e);
-            }
-        }
-
-        private boolean validatePayload(Map<String, ?> payload) {
-            for (Map.Entry<String, ?> entry : payload.entrySet()) {
-                String key = entry.getKey();
-                assertNonNull(key);
-
-                Object value = entry.getValue();
-                if (value instanceof List && !validateClaim((List<?>) value)) {
-                    return false;
-                } else if (value instanceof Map && !validateClaim((Map<?, ?>) value)) {
-                    return false;
-                } else if (!isSupportedType(value)) {
-                    return false;
-                }
-            }
-            return true;
-        }
-
-        private static boolean validateClaim(Map<?, ?> map) {
-            // do not accept null values in maps
-            for (Entry<?, ?> entry : map.entrySet()) {
-                Object value = entry.getValue();
-                if (!isSupportedType(value)) {
-                    return false;
-                }
-
-                if (!(entry.getKey() instanceof String)) {
-                    return false;
-                }
-            }
-            return true;
-        }
-
-        private static boolean validateClaim(List<?> list) {
-            // accept null values in list
-            for (Object object : list) {
-                if (!isSupportedType(object)) {
-                    return false;
-                }
-            }
-            return true;
-        }
-
-        private static boolean isSupportedType(Object value) {
-            if (value instanceof List) {
-                return validateClaim((List<?>) value);
-            } else if (value instanceof Map) {
-                return validateClaim((Map<?, ?>) value);
-            } else {
-                return isBasicType(value);
-            }
-        }
-
-        private static boolean isBasicType(Object value) {
-            if (value == null) {
-                return true;
-            } else {
-                Class<?> c = value.getClass();
-
-                if (c.isArray()) {
-                    return c == Integer[].class || c == Long[].class || c == String[].class;
-                }
-                return c == String.class || c == Integer.class || c == Long.class || c == Double.class
-                        || c == Date.class || c == Instant.class || c == Boolean.class;
             }
         }
 
