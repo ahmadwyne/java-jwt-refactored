@@ -78,21 +78,25 @@ final class JWTDecoder implements DecodedJWT, Serializable {
 
     @Override
     public String getIssuer() {
+        // delegation — no logic added
         return payload.getIssuer();
     }
 
     @Override
     public String getSubject() {
+        // delegation — no logic added
         return payload.getSubject();
     }
 
     @Override
     public List<String> getAudience() {
+        // delegation — no logic added
         return payload.getAudience();
     }
 
     @Override
     public Date getExpiresAt() {
+        // delegation — no logic added
         return payload.getExpiresAt();
     }
 
@@ -103,6 +107,7 @@ final class JWTDecoder implements DecodedJWT, Serializable {
 
     @Override
     public Date getNotBefore() {
+        // delegation — no logic added
         return payload.getNotBefore();
     }
 
@@ -113,6 +118,7 @@ final class JWTDecoder implements DecodedJWT, Serializable {
 
     @Override
     public Date getIssuedAt() {
+        // delegation — no logic added
         return payload.getIssuedAt();
     }
 
@@ -123,17 +129,24 @@ final class JWTDecoder implements DecodedJWT, Serializable {
 
     @Override
     public String getId() {
+        // delegation — no logic added
         return payload.getId();
     }
 
     @Override
     public Claim getClaim(String name) {
-        return payload.getClaim(name);
+        // delegation — no logic added
+        return getClaimFromPayload(name);
     }
 
     @Override
     public Map<String, Claim> getClaims() {
+        // delegation — no logic added
         return payload.getClaims();
+    }
+
+    Claim getClaimFromPayload(String name) {
+        return payload.getClaim(name);
     }
 
     @Override
