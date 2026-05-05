@@ -76,46 +76,47 @@ class ECDSAAlgorithm extends AsymmetricAlgorithm<ECPublicKey, ECPrivateKey> {
 
         final byte[] joseSignature = new byte[curveParams.componentSize * 2];
 
-        //Skip 0x30
-        int offset = 1;
-        if (derSignature[1] == (byte) 0x81) {
-            //Skip sign
-            offset++;
-        }
-
-        //Convert to unsigned. Should match DER length - offset
-        int encodedLength = derSignature[offset++] & 0xff;
-        if (encodedLength != derSignature.length - offset) {
-            throw new SignatureException("Invalid DER signature format.");
-        }
+        // offset lands on the first 0x02 tag (content start)
+        int offset = derSignature.length - readDerLength(derSignature, 1);
 
         //Skip 0x02
         offset++;
-
-        //Obtain R number length (Includes padding) and skip it
-        int rlength = derSignature[offset++];
-        if (rlength > curveParams.componentSize + 1) {
-            throw new SignatureException("Invalid DER signature format.");
-        }
+        byte[] rBytes = readDerInteger(derSignature, offset);
+        int rlength = rBytes.length;
         int rpadding = curveParams.componentSize - rlength;
-        //Retrieve R number
-        System.arraycopy(derSignature, offset + Math.max(-rpadding, 0),
+        System.arraycopy(rBytes, Math.max(-rpadding, 0),
                 joseSignature, Math.max(rpadding, 0), rlength + Math.min(rpadding, 0));
 
-        //Skip R number and 0x02
-        offset += rlength + 1;
-
-        //Obtain S number length. (Includes padding)
-        int slength = derSignature[offset++];
-        if (slength > curveParams.componentSize + 1) {
-            throw new SignatureException("Invalid DER signature format.");
-        }
+        //Skip R length byte, R number, and 0x02
+        offset += rlength + 2;
+        byte[] sBytes = readDerInteger(derSignature, offset);
+        int slength = sBytes.length;
         int spadding = curveParams.componentSize - slength;
-        //Retrieve R number
-        System.arraycopy(derSignature, offset + Math.max(-spadding, 0), joseSignature,
+        System.arraycopy(sBytes, Math.max(-spadding, 0), joseSignature,
                 curveParams.componentSize + Math.max(spadding, 0), slength + Math.min(spadding, 0));
 
         return joseSignature;
+    }
+
+    private int readDerLength(byte[] der, int offset) throws SignatureException {
+        if (der[offset] == (byte) 0x81) {
+            offset++;
+        }
+        int encodedLength = der[offset++] & 0xff;
+        if (encodedLength != der.length - offset) {
+            throw new SignatureException("Invalid DER signature format.");
+        }
+        return encodedLength;
+    }
+
+    private byte[] readDerInteger(byte[] der, int offset) throws SignatureException {
+        int length = der[offset++];
+        if (length > curveParams.componentSize + 1) {
+            throw new SignatureException("Invalid DER signature format.");
+        }
+        byte[] value = new byte[length];
+        System.arraycopy(der, offset, value, 0, length);
+        return value;
     }
 
     /**
